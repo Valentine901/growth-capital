@@ -77,6 +77,10 @@ async def api_create_user(data: CreateUserSchema, response: Response, db: Databa
     return new_user
 
 
+@router.get("/users-by-roles/{role}", response_model=List[UserResponseSchema])
+async def api_get_users(role: str, db: DatabaseEngine):
+    return BaseUser.get_users_by_role(role=role, db=db)
+
 @router.post("/user-login", response_model=UserResponseSchema)
 async def api_login_user(data: UserLoginSchema, response: Response, db: DatabaseEngine):
     user = BaseUser.get_user_by_email(email=data.email, db=db)

@@ -16,7 +16,7 @@ class BaseProfit:
 
     @staticmethod 
     def get_profits(user_id: uuid.UUID, db: Session):
-        query = select(Profit).where(Profit.user_id == user_id)
+        query = select(Profit).where(Profit.user_id == user_id).order_by(Profit.created_at.desc())
         statement = db.execute(query)
         result = statement.scalars().all()
         return result 

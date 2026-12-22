@@ -27,7 +27,7 @@ async def get_logged_in_user(current_user: CurrentUser):
 async def api_refresh_token(request: Request, response: Response):
     token = request.cookies.get("refresh_token")
     if token is None:
-        BaseErrorException.not_found("Refresh token found.")
+        BaseErrorException.not_found("Not authenticated")
     payload = BaseSecurity.decode_token(token=token) #type:ignore
 
     # convert the Unix time: 17774646474 to datetime 

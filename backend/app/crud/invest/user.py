@@ -13,6 +13,13 @@ class BaseUser:
         user = result.scalar_one_or_none()
         return user 
 
+    @staticmethod
+    def get_users_by_role(role: str, db: Session):
+        query = select(User).where(User.role == role)
+        result = db.execute(query)
+        users = result.scalars().all()
+        return users
+
 
     @staticmethod
     def get_user_by_email(email: str, db: Session):

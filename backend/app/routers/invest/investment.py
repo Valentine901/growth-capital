@@ -1,4 +1,4 @@
-from fastapi import Depends, APIRouter, status 
+from fastapi import Depends, APIRouter
 from sqlalchemy.orm import Session 
 from crud.invest.transaction import BaseTransaction
 from crud.invest.investment import BaseInvestment
