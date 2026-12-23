@@ -34,7 +34,7 @@ const OurTeam = () => {
             <img src="src/assets/test2.jpg" className='w-full h-full rounded-xl border-none object-cover' alt="" />
           </div>
           <div className='gap-5 mr-3'>
-            <h2 className='font-bold text-white text-lg'>Amaka Okafor</h2>
+            <h2 className='font-bold text-white text-lg'>Matilda Brown</h2>
             <span className='text-gray-500 text-sm capitalize'>Head of Quantitative Research</span>
             <p className='text-xs my-2 text-gray-300'>MSc in Financial Engineering, building predictive risk models across emerging markets. Former quant...</p>
           </div>
