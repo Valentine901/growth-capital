@@ -1,5 +1,4 @@
-import teslaHome from "../assets/tesla-images/tesla-home.jpg";
-
+import teslaHome from "../../../assets/tesla-images/tesla-home.jpg";
 const Home1 = () => {
   return (
     <section className='relative w-full min-h-screen bg-black bg-no-repeat bg-cover pt-60 sm:pt-43 lg:pt-30 px-4 flex items-center justify-center overflow-hidden'
