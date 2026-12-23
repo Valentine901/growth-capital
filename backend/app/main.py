@@ -4,20 +4,20 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path 
 # investment
-from routers.invest.user import router as user_router
-from routers.invest.plan import router as plan_router
-from routers.invest.deposit import router as deposit_router
-from routers.invest.transaction import router as transaction_router
-from routers.invest.wallet import router as wallet_router
-from routers.invest.withdrawal import router as withdrawal_router
-from routers.invest.investment import router as invest_router
-from routers.invest.support import router as support
-from routers.invest.profit import router as profit_router
+from app.routers.invest.user import router as user_router
+from app.routers.invest.plan import router as plan_router
+from app.routers.invest.deposit import router as deposit_router
+from app.routers.invest.transaction import router as transaction_router
+from app.routers.invest.wallet import router as wallet_router
+from app.routers.invest.withdrawal import router as withdrawal_router
+from app.routers.invest.investment import router as invest_router
+from app.routers.invest.support import router as support
+from app.routers.invest.profit import router as profit_router
 # tesla
-from routers.tesla.tesla_user import router as tesla_user_router
-from routers.tesla.test_drive import router as test_drive_router
-from routers.tesla.configure import router as configure_router
-from routers.tesla.support import router as support_router
+from app.routers.tesla.tesla_user import router as tesla_user_router
+from app.routers.tesla.test_drive import router as test_drive_router
+from app.routers.tesla.configure import router as configure_router
+from app.routers.tesla.support import router as support_router
 from services.profit import scheduler
 
 @asynccontextmanager
