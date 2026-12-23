@@ -13,8 +13,8 @@ class Settings(BaseSettings):
     DATABASE_URL: str = os.getenv("DATABASE_URL") 
     JWT_SECRET_KEY: str = os.getenv("JWT_SECRET_KEY") 
     ALGORITHM: str = os.getenv("ALGORITHM")
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES") )
-    REFRESH_TOKEN_EXPIRE_DAYS: int = int(os.getenv("REFRESH_TOKEN_EXPIRE_DAYS"))
+    ACCESS_TOKEN_EXPIRE_MINUTES: str = str(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES") )
+    REFRESH_TOKEN_EXPIRE_DAYS: str = str(os.getenv("REFRESH_TOKEN_EXPIRE_DAYS"))
     NOWPAYMENTS_API_KEY: str = os.getenv("NOWPAYMENTS_API_KEY")
     NOWPAYMENTS_URL: str = os.getenv("NOWPAYMENTS_URL")
 
