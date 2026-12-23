@@ -14,7 +14,7 @@ const {handleFetchUserCompletedWithdrawals, handleFetchUserProfits, handleFetchU
     { name: "withdrawal", icon: <ArrowUpFromLine /> },
     { name: "deposit", icon: <ArrowDownToLine /> },
     { name: "transactions", icon: <Receipt /> },
-    { name: "referral", icon: <UserRoundPlus /> },
+    // { name: "referral", icon: <UserRoundPlus /> },
 
   ]
 
