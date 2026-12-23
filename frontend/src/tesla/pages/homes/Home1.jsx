@@ -1,7 +1,9 @@
+import teslaHome from "../assets/tesla-images/tesla-home.jpg";
+
 const Home1 = () => {
   return (
     <section className='relative w-full min-h-screen bg-black bg-no-repeat bg-cover pt-60 sm:pt-43 lg:pt-30 px-4 flex items-center justify-center overflow-hidden'
-      style={{ backgroundImage: "url('src/assets/tesla-images/tesla-home.jpg')" }}
+      style={{ backgroundImage: `url(${teslaHome})` }}
     >
       {/* Content Container (z-10 keeps it interactive above the gradient layer) */}
       <div className='z-10 flex flex-col text-center w-full mx-auto pb-16'>
