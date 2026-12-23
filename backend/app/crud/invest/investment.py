@@ -23,7 +23,7 @@ class BaseInvestment:
 
     @staticmethod
     def get_active_investments_by_id(user_id: uuid.UUID, db: Session):
-        query = select(Investment).where((Investment.expires_at > datetime.now(timezone.utc)) and (Investment.user_id == user_id))
+        query = select(Investment).where(Investment.expires_at > datetime.now(timezone.utc), Investment.user_id == user_id)
         statement = db.execute(query)
         result = statement.scalars().all()
         return result

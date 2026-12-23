@@ -50,9 +50,14 @@ async def get_data():
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins = ["http://localhost:5173", "http://localhost:5174", "http://localhost:3000"],
-    allow_methods = ["*"],
-    allow_credentials = True,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://localhost:5174",
+        "http://localhost:3000",
+        "https://growth-capital-frontend.onrender.com"
+    ],
+    allow_methods=["*"],
+    allow_credentials=True,
     allow_headers=["*"]
 )
 
