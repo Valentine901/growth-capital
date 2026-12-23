@@ -14,7 +14,7 @@ const OurTeam = () => {
         <p>Meet the seasoned experts steering Growth Capital LImited to the forefront of the global investment market.</p>
       </div>
 
-      {/* team cards */}
+       {/* team cards */}
       <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 w-full mt-24 px-6 md:px-12'>
         {/* team1 */}
         <div className='flex flex-col p-3 rounded-xl bg-amber-300/5 text-white gap-2 max-w-lg mx-auto'>
@@ -34,9 +34,9 @@ const OurTeam = () => {
             <img src="src/assets/test2.jpg" className='w-full h-full rounded-xl border-none object-cover' alt="" />
           </div>
           <div className='gap-5 mr-3'>
-            <h2 className='font-bold text-white text-lg'>John Hunt</h2>
-            <span className='text-gray-500 text-sm capitalize'>Chief Executive Manager</span>
-            <p className='text-xs my-2 text-gray-300'>PhD in Economics, leading our analytics team to identify cross-sector trends. Former portfolio manag...</p>
+            <h2 className='font-bold text-white text-lg'>Amaka Okafor</h2>
+            <span className='text-gray-500 text-sm capitalize'>Head of Quantitative Research</span>
+            <p className='text-xs my-2 text-gray-300'>MSc in Financial Engineering, building predictive risk models across emerging markets. Former quant...</p>
           </div>
         </div>
 
@@ -46,9 +46,9 @@ const OurTeam = () => {
             <img src="src/assets/test3.jpg" className='w-full h-full rounded-xl border-none object-cover' alt="" />
           </div>
           <div className='gap-5 mr-3'>
-            <h2 className='font-bold text-white text-lg'>John Hunt</h2>
-            <span className='text-gray-500 text-sm capitalize'>Chief Executive Manager</span>
-            <p className='text-xs my-2 text-gray-300'>PhD in Economics, leading our analytics team to identify cross-sector trends. Former portfolio manag...</p>
+            <h2 className='font-bold text-white text-lg'>David Mensah</h2>
+            <span className='text-gray-500 text-sm capitalize'>Director of Data Operations</span>
+            <p className='text-xs my-2 text-gray-300'>BSc in Computer Science, overseeing real-time data pipelines and cloud infrastructure. Former lead...</p>
           </div>
         </div>
 
@@ -58,14 +58,15 @@ const OurTeam = () => {
             <img src="src/assets/team.jpg" className='w-full h-full rounded-xl border-none object-cover' alt="" />
           </div>
           <div className='gap-5 mr-3'>
-            <h2 className='font-bold text-white text-lg'>John Hunt</h2>
-            <span className='text-gray-500 text-sm capitalize'>Chief Executive Manager</span>
-            <p className='text-xs my-2 text-gray-300'>PhD in Economics, leading our analytics team to identify cross-sector trends. Former portfolio manag...</p>
+            <h2 className='font-bold text-white text-lg'>Claire Bennett</h2>
+            <span className='text-gray-500 text-sm capitalize'>VP of Client Strategy</span>
+            <p className='text-xs my-2 text-gray-300'>MBA in Finance, turning market intelligence into practical growth plans for clients. Former advisor...</p>
           </div>
         </div>
 
 
       </div>
+
 
     </section>
 
