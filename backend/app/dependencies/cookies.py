@@ -13,7 +13,7 @@ class BaseCookie:
         }
 
     @staticmethod
-    def set_cookie(response: Response, token, type: str = "access_token", expires_at):
+    def set_cookie(response: Response, token, type: str, expires_at):
         response.set_cookie(
             key= type,
             value=token,
