@@ -72,7 +72,7 @@ class BaseAuth:
         token = request.cookies.get("access_token")
 
         if not token or token is None:
-            BaseErrorException.unauthorized(detail="Access token is missing")
+            BaseErrorException.unauthorized(detail="Not authenticated")
         
         payload = BaseSecurity.decode_token(token) #type: ignore
         user_id_str = payload.get("sub") #type: ignore
