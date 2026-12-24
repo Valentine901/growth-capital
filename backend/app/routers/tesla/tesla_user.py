@@ -1,9 +1,9 @@
 from sqlalchemy.orm import Session
-from fastapi import Depends, APIRouter, status, Request, Response
+from fastapi import Depends, APIRouter, Request, Response
 from dependencies.auth import BaseAuth 
 from dependencies.security import BaseSecurity
 from error_wrapper import BaseErrorException
-from models.enums import UserRole
+from dependencies.cookies import BaseCookie
 from settings.database_engine import get_db 
 from settings.config import settings 
 from typing import Annotated
@@ -51,7 +51,7 @@ async def api_create_user(data: CreateUserSchema, response: Response, db: Databa
     user = BaseTeslaUser.get_user_by_email(email=email_clean, db=db)
     
     if user is not None:
-        BaseErrorException.bad_request(detail="Email already existed")
+        BaseErrorException.bad_request(detail="Account associated with this email already existed")
 
     data_dict["password"] =  BaseSecurity.hash_password(data_dict["password"])
 
@@ -60,8 +60,9 @@ async def api_create_user(data: CreateUserSchema, response: Response, db: Databa
     access_token = BaseSecurity.create_token(data={"sub": str(new_user.id)}, expires_delta=timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES))
     refresh_token = BaseSecurity.create_token(data={"sub": str(new_user.id)}, expires_delta=timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS))
 
-    response.set_cookie(key="access_token", value=str(access_token), max_age=60* settings.ACCESS_TOKEN_EXPIRE_MINUTES, httponly=True, secure=True, samesite="lax")
-    response.set_cookie(key="refresh_token", value=str(refresh_token), max_age=60*60*24*settings.ACCESS_TOKEN_EXPIRE_MINUTES, httponly=True, secure=True, samesite="lax")
+    # response.set_cookie(key="access_token", value=str(access_token), max_age=60* settings.ACCESS_TOKEN_EXPIRE_MINUTES, httponly=True, secure=True, samesite="lax")
+    # response.set_cookie(key="refresh_token", value=str(refresh_token), max_age=60*60*24*settings.ACCESS_TOKEN_EXPIRE_MINUTES, httponly=True, secure=True, samesite="lax")
+    BaseCookie.set_auth_cookies(response, access_token=access_token, refresh_token=refresh_token)
 
     return new_user
 
@@ -78,8 +79,7 @@ async def api_login_user(data: UserLoginSchema, response: Response, db: Database
     access_token = BaseSecurity.create_token(data={"sub": str(user.id)}, expires_delta=timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)) #type: ignore
     refresh_token = BaseSecurity.create_token(data={"sub": str(user.id)}, expires_delta=timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)) #type: ignore
 
-    response.set_cookie(key="access_token", value=str(access_token), max_age=60* settings.ACCESS_TOKEN_EXPIRE_MINUTES, httponly=True, secure=True, samesite="lax")
-    response.set_cookie(key="refresh_token", value=str(refresh_token), max_age=60*60*24*settings.ACCESS_TOKEN_EXPIRE_MINUTES, httponly=True, secure=True, samesite="lax")
+    BaseCookie.set_auth_cookies(response, access_token=access_token, refresh_token=refresh_token)
 
     return user
 
