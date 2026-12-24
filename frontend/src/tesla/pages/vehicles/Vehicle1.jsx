@@ -1,11 +1,13 @@
 import { ArrowRight, Compass } from "lucide-react";
+import teslaVehicle from "../../../assets/tesla-images/tesla-vehicle.jpeg"
 
 const Vehicle1 = () => {
   return (
     <section className="w-full min-h-screen bg-black pt-40 md:pt-0 px-4 flex items-center justify-center relative overflow-hidden">
       {/* Blurry Background Image Layer */}
       <div 
-        className="absolute inset-0 bg-[url(src/assets/tesla-images/tesla-vehicle.jpeg)] bg-cover bg-center bg-no-repeat blur-[6px] scale-105 z-0" 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat blur-[6px] scale-105 z-0" 
+         style={{ backgroundImage: `url(${teslaVehicle})` }}
       />
       
       {/* Dark Overlay Tint Layer */}
