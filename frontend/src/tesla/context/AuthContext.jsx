@@ -72,7 +72,7 @@ const AuthProvider = ({ children }) => {
             return response.data;
 
         } catch (error) {
-            handleAxiosError(error, "Failed to authenticate session");
+            handleAxiosError(error, "Failed to authenticate user");
         }finally{
             setLoading(false);
         }
