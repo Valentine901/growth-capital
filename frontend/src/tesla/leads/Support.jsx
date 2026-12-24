@@ -1,6 +1,6 @@
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { Mail, Phone, Clock, MapPin, ShoppingCart, Truck, Settings, Lock, MessageCircle, HandHelping, LifeBuoy, MessageCircleQuestion } from "lucide-react";
+import { Mail, Phone, Clock, MapPin, ShoppingCart, Truck, Settings, Lock} from "lucide-react";
 import { useState, useEffect } from "react";
 import { API } from "../../constants/API";
 import { useAuth } from "../context/AuthContext";

@@ -12,9 +12,6 @@ const HomePage = () => {
       <Home1 />
       <Home2 />
       <Home3 />
-      <a href="/support" className="fixed top-165 right-5 text-blue-800">
-        <MessageCircleQuestion className="hover:scale-110 transition-all duration-150" size={64} />
-      </a>
       <Footer />
     </div>
   )
