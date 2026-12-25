@@ -1,6 +1,6 @@
 import React from 'react';
 import { LayoutDashboard, LogOut, Users2, X, FolderKanban, ChartNoAxesCombined, PlusSquare } from "lucide-react";
-
+import {useInvestAuth} from "../context/AuthContext"
 const AdminSidebar = ({ isMobileSidebar, setIsMobileSidebar, name, setName }) => {
 
   const Items = [
@@ -9,6 +9,8 @@ const AdminSidebar = ({ isMobileSidebar, setIsMobileSidebar, name, setName }) =>
     { name: "plans", icon: <ChartNoAxesCombined /> },
     { name: "createPlan", icon: <PlusSquare /> },
   ]
+
+  const { logout } = useInvestAuth()
 
   return (
     <>
@@ -85,7 +87,7 @@ const AdminSidebar = ({ isMobileSidebar, setIsMobileSidebar, name, setName }) =>
         </div>
 
 
-        <div className='flex items-center justify-center bg-red-500 gap-2 py-3 px-12 rounded-lg text-white font-semibold cursor-pointer hover:bg-red-600 transition-colors mb-2'>
+        <div onClick={logout} className='flex items-center justify-center bg-red-500 gap-2 py-3 px-12 rounded-lg text-white font-semibold cursor-pointer hover:bg-red-600 transition-colors mb-2'>
           <LogOut size={20} />
           <button>Logout</button>
         </div>

@@ -22,6 +22,7 @@ class UserResponseSchema(BaseModel):
     phone: str 
     role: str
 
+
     class Config:
         from_attributes = True
     
