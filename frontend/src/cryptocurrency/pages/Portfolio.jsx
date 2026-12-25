@@ -1,4 +1,4 @@
-import img1 from "../../assets/meta-gold.png"
+import img1 from "../../assets/metal-gold.png"
 import img2 from "../../assets/factory-manufacturing.webp"
 import img3 from "../../assets/agric-factory.webp"
 import img4 from "../../assets/trade-digital-asset.webp"
