@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 from datetime import datetime, timedelta, timezone 
 from error_wrapper import BaseErrorException
 from dependencies.security import BaseSecurity
+from dependencies.cookies import BaseCookie
 from settings.config import settings 
 from dependencies.auth import BaseAuth
 from schemas.invest.user import CreateUserSchema, UserLoginSchema, UserResponseSchema 
@@ -32,7 +33,7 @@ async def logout_user(response: Response):
 async def api_refresh_token(request: Request, response: Response):
     token = request.cookies.get("refresh_token")
     if token is None:
-        BaseErrorException.not_found("Refresh token found.")
+        BaseErrorException.unauthorized("Not authentcated.")
     payload = BaseSecurity.decode_token(token=token) #type:ignore
 
     # convert the Unix time: 17774646474 to datetime 
@@ -71,8 +72,7 @@ async def api_create_user(data: CreateUserSchema, response: Response, db: Databa
     access_token = BaseSecurity.create_token(data={"sub": str(new_user.id)}, expires_delta=timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES))
     refresh_token = BaseSecurity.create_token(data={"sub": str(new_user.id)}, expires_delta=timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS))
 
-    response.set_cookie(key="access_token", value=str(access_token), max_age=60* settings.ACCESS_TOKEN_EXPIRE_MINUTES, httponly=True, secure=True, samesite="lax")
-    response.set_cookie(key="refresh_token", value=str(refresh_token), max_age=60*60*24*settings.ACCESS_TOKEN_EXPIRE_MINUTES, httponly=True, secure=True, samesite="lax")
+    BaseCookie.set_auth_cookies(response, access_token=access_token, refresh_token=refresh_token)
 
     return new_user
 
@@ -93,8 +93,7 @@ async def api_login_user(data: UserLoginSchema, response: Response, db: Database
     access_token = BaseSecurity.create_token(data={"sub": str(user.id)}, expires_delta=timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)) #type: ignore
     refresh_token = BaseSecurity.create_token(data={"sub": str(user.id)}, expires_delta=timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)) #type: ignore
 
-    response.set_cookie(key="access_token", value=str(access_token), max_age=60* settings.ACCESS_TOKEN_EXPIRE_MINUTES, httponly=True, secure=True, samesite="lax")
-    response.set_cookie(key="refresh_token", value=str(refresh_token), max_age=60*60*24*settings.ACCESS_TOKEN_EXPIRE_MINUTES, httponly=True, secure=True, samesite="lax")
+    BaseCookie.set_auth_cookies(response, access_token=access_token, refresh_token=refresh_token)
 
     return user
 
