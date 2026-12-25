@@ -54,7 +54,8 @@ app.add_middleware(
         "http://localhost:5173",
         "http://localhost:5174",
         "http://localhost:3000",
-        "https://growth-capital-frontend.onrender.com"
+        "https://teslaneuralinkenergy.com",
+        "https://www.teslaneuralinkenergy.com",
     ],
     allow_methods=["*"],
     allow_credentials=True,
