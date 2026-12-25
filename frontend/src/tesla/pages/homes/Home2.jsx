@@ -1,5 +1,4 @@
 import { useTeslaQueryContext } from "../../context/QueryContext";
-import { BASE_URL } from "../../../constants/API";
 import { ArrowRight } from "lucide-react";
 
 const Home2 = () => {

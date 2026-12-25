@@ -1,4 +1,8 @@
-import React from 'react'
+import img1 from "../../assets/test1.jpg"
+import img2 from "../../assets/test2.jpg"
+import img3 from "../../assets/test3.jpg"
+import img4 from "../../assets/team.jpg"
+
 
 const OurTeam = () => {
   return (
@@ -19,7 +23,7 @@ const OurTeam = () => {
         {/* team1 */}
         <div className='flex flex-col p-3 rounded-xl bg-amber-300/5 text-white gap-2 max-w-lg mx-auto'>
           <div className="w-full h-64 md:h-48 rounded-xl bg-gray-700/20 border-none">
-            <img src="src/assets/test1.jpg" className='w-full h-full rounded-xl border-none object-cover' alt="" />
+            <img src={img1} className='w-full h-full rounded-xl border-none object-cover' alt="" />
           </div>
           <div className='gap-5 mr-3'>
             <h2 className='font-bold text-white text-lg'>John Hunt</h2>
@@ -31,7 +35,7 @@ const OurTeam = () => {
         {/* team2 */}
         <div className='flex flex-col p-3 rounded-xl bg-amber-300/5 text-white gap-2 max-w-lg mx-auto'>
           <div className="w-full h-64 md:h-48 rounded-xl bg-gray-700/20 border-none">
-            <img src="src/assets/test2.jpg" className='w-full h-full rounded-xl border-none object-cover' alt="" />
+            <img src={img2} className='w-full h-full rounded-xl border-none object-cover' alt="" />
           </div>
           <div className='gap-5 mr-3'>
             <h2 className='font-bold text-white text-lg'>Matilda Brown</h2>
@@ -43,7 +47,7 @@ const OurTeam = () => {
         {/* team3 */}
         <div className='flex flex-col p-3 rounded-xl bg-amber-300/5 text-white gap-2 max-w-lg mx-auto'>
           <div className="w-full h-64 md:h-48 rounded-xl bg-gray-700/20 border-none">
-            <img src="src/assets/test3.jpg" className='w-full h-full rounded-xl border-none object-cover' alt="" />
+            <img src={img3} className='w-full h-full rounded-xl border-none object-cover' alt="" />
           </div>
           <div className='gap-5 mr-3'>
             <h2 className='font-bold text-white text-lg'>David Mensah</h2>
@@ -55,7 +59,7 @@ const OurTeam = () => {
         {/* team4 */}
         <div className='flex flex-col p-3 rounded-xl bg-amber-300/5 text-white gap-2 max-w-lg mx-auto'>
           <div className="w-full h-64 md:h-48 rounded-xl bg-gray-700/20 border-none">
-            <img src="src/assets/team.jpg" className='w-full h-full rounded-xl border-none object-cover' alt="" />
+            <img src={img4} className='w-full h-full rounded-xl border-none object-cover' alt="" />
           </div>
           <div className='gap-5 mr-3'>
             <h2 className='font-bold text-white text-lg'>Claire Bennett</h2>

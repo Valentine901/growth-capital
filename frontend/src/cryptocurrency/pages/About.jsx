@@ -1,6 +1,6 @@
 
 import { Layers3, ShieldAlert, Headphones} from "lucide-react";
-
+import cryptBank from "../../assets/crypt_image_bank.webp"
 const About = () => {
 
 
@@ -48,7 +48,7 @@ const About = () => {
 
           {/* bank image */}
           <div className="w-full h-[450px] rounded-lg overflow-hidden px-6 md:px-12">
-            <img className="w-full h-full object-cover" src="src/assets/crypt_image_bank.webp" alt="crypto-bank" />
+            <img className="w-full h-full object-cover" src={cryptBank} alt="crypto-bank" />
           </div>
         </section>
   )
