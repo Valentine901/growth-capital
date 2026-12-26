@@ -36,7 +36,7 @@ const AdminSidebar = ({ isMobileSidebar, setIsMobileSidebar, name, setName }) =>
 
         </div>
 
-        <div className='flex mx-auto items-center absolute bottom-5 left-5 right-5 justify-center border border-amber-300 gap-2 py-3 px-12 rounded-lg text-white font-semibold cursor-pointer hover:bg-amber-400 hover:text-black transition-colors'>
+        <div onClick={logout} className='flex mx-auto items-center absolute bottom-5 left-5 right-5 justify-center border border-amber-300 gap-2 py-3 px-12 rounded-lg text-white font-semibold cursor-pointer hover:bg-amber-400 hover:text-black transition-colors'>
           <LogOut size={20} />
           <button>Logout</button>
         </div>

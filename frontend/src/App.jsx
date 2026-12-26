@@ -21,6 +21,7 @@ import TestDrivePayment from "./tesla/pages/test-drive/TestDrivePayment";
 import VehicleX from "./tesla/leads/VehicleX";
 import VehicleGT from "./tesla/leads/VehicleGT";
 import VehicleV1 from "./tesla/leads/VehicleV1";
+import NotFound from "./cryptocurrency/components/NotFound"
 
 
 
@@ -33,8 +34,8 @@ const App = () => {
       <Route path="/invest/register" element={<Register />} />
       <Route path="/invest/user-dashboard" element={<InvestProtectedRoute><UserDashboard /></InvestProtectedRoute>} />
       <Route path="/invest/admin/secured/dashboard" element={<InvestProtectedRoute><AdminDashboard /></InvestProtectedRoute>} />
-
-{/* tesla section */}
+      <Route path="*" element={<NotFound />} />
+      {/* tesla section */}
       <Route path="/" element={<TeslaMainLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/vehicles" element={<Vehicles />} />
@@ -48,8 +49,9 @@ const App = () => {
             <TestDrivePayment />
           </ProtectedRoute>
         } />
+     
         <Route path="/support" element={<Support />} />
-       
+
         <Route path="/account" element={<Authentication />} />
       </Route>
 

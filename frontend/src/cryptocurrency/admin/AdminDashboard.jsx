@@ -44,7 +44,7 @@ const AdminDashboard = () => {
 
 
         {/* message box */}
-        {isSupport && <AdminSupport onCloseSupport={() => setIsSupport(false)} />}
+        {/* {isSupport && <AdminSupport onCloseSupport={() => setIsSupport(false)} />} */}
         {/* support message icon */}
         {/* <div onClick={() => setIsSupport(!isSupport)} className='fixed z-99 right-10 p-1 w-30 bg-blue-600 rounded-full flex justify-between items-center bottom-10'>
           <span className='font-semibold text-lg pl-1'>Chat</span>

@@ -24,6 +24,7 @@ const Plans = () => {
     handleFetchPlans();
   }, [])
 
+
   const handleFetchPlans = async () => {
     setLoading(true);
     setError("");
@@ -91,10 +92,10 @@ const Plans = () => {
 export default Plans;
 
 const PlanCard = ({ plan, loading, setLoading, error, setError, handleFetchPlans}) => {
-  const handleDeletePlan = async (planId) => {
+  const handleDeactivatePlan = async (planId) => {
     setLoading(true);
     try {
-      await APIInvest.delete(`/plans/delete-plan/${planId}`);
+      await APIInvest.patch(`/plans/deactivate-plan/${planId}`);
       handleFetchPlans();
     } catch (error) {
       if (error.response?.data?.detail) {
@@ -159,8 +160,8 @@ const PlanCard = ({ plan, loading, setLoading, error, setError, handleFetchPlans
 
       <div className="pt-4 flex items-center justify-between w-full">
         <span className="text-xs text-zinc-500 font-mono">Plan ID: #{plan.id}</span>
-        <button type="submit" disabled={loading} onClick={() => handleDeletePlan(plan.id)} className="px-4 py-2 bg-zinc-900 border border-zinc-800 text-zinc-300 hover:bg-red-600 hover:border-red-600 rounded-xl text-xs font-bold tracking-wide transition-all duration-300 cursor-pointer">
-          {loading ? "deleting..." : "Delete Plan"}
+        <button type="submit" disabled={loading} onClick={() => handleDeactivatePlan(plan.id)} className="px-4 py-2 bg-zinc-900 border border-zinc-800 text-zinc-300 hover:bg-red-600 hover:border-red-600 rounded-xl text-xs font-bold tracking-wide transition-all duration-300 cursor-pointer">
+          {loading ? "deactivating..." : "Deactivate Plan"}
         </button>
       </div>
 

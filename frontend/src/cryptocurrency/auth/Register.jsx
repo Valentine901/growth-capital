@@ -17,7 +17,8 @@ const Register = () => {
     const [success, setSuccess] = useState("");
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
-
+    const params = new URLSearchParams(window.location.search);
+    const referralCode = params.get("ref");
     const { SaveUserData } = useInvestAuth();
     const navigate = useNavigate();
 
@@ -34,7 +35,8 @@ const Register = () => {
         }
 
         try {
-            const response = await APIInvest.post("/investment/user-register", { first_name:firstName, last_name:lastName, email:email, phone:phone, password:password });
+            console.log("referral code: ", referralCode);
+            const response = await APIInvest.post("/investment/user-register", { first_name: firstName, last_name: lastName, email: email, phone: phone, password: password, referral_code: referralCode });
             SaveUserData(response.data);
             setSuccess("Account created successfully!");
             setFirstName("");
@@ -45,10 +47,10 @@ const Register = () => {
             setConfirmPassword("");
 
             setTimeout(() => {
-                 // save user details and log them to respective dash
+                // save user details and log them to respective dash
                 if (response.data.role === "admin") {
                     navigate("/invest/admin-dashboard");
-                }else {
+                } else {
                     navigate("/invest/user-dashboard");
                 }
             }, 1500);

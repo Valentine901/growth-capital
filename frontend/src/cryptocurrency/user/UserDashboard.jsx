@@ -36,11 +36,11 @@ const UserDashboard = () => {
       case "dashboard":
         return <UserMain setName={setName} />
       
-        case "transactions":
-          return <Transactions />
-      
-        case "referral":
-          return <Referral />
+      case "transactions":
+        return <Transactions />
+    
+      case "referral":
+        return <Referral />
 
       default:
         return <UserMain />

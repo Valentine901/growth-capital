@@ -10,6 +10,9 @@ const InvestAuthProvider = ({ children }) => {
     const [wallet, setWallet] = useState(null);
     const [investments, setInvestments] = useState([]);
     const [profits, setProfits] = useState([]);
+    const [totalReferrals, setTotalReferrals] = useState(0);
+    const [totalCommission, setTotalCommission] = useState(0);
+    const [referredUsers, setReferredUsers] = useState([]);
     const [userData, setUserData] = useState(() => {
         const savedUser = localStorage.getItem("invest_user");
         if (savedUser) {
@@ -38,6 +41,59 @@ const InvestAuthProvider = ({ children }) => {
         }
     }
 
+    // referral handler 
+    const handleFetchTotalReferral = async () => {
+        setLoading(true);
+        setErrorMessage("");
+
+        try {
+            const response = await APIInvest.get("/referrals/count")
+            setTotalReferrals(response.data)
+            console.log(response.data)
+        } catch (error) {
+            console.log(error.response.data.detail)
+            setErrorMessage(error.response.data.detail)
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    // commission handler 
+    const handleFetchTotalCommission = async () => {
+        setLoading(true);
+        setErrorMessage("");
+
+        try {
+            const response = await APIInvest.get("/commission/secured/total-commission/")
+            const commissionData = response.data
+            console.log(commissionData)
+            setTotalCommission(response.data)
+
+        } catch (error) {
+            console.log(error.response.data.detail)
+            setErrorMessage(error.response.data.detail)
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    // referredUser handler 
+    const handleFetchReferredUsers = async () => {
+        setLoading(true);
+        setErrorMessage("");
+
+        try {
+            const response = await APIInvest.get("/commission/secured/referred-user/")
+            setReferredUsers(response.data)
+
+        } catch (error) {
+            console.log(error.response.data.detail)
+            setErrorMessage(error.response.data.detail)
+        } finally {
+            setLoading(false);
+        }
+    }
+
     // profit handler
     const handleFetchUserProfits = async () => {
         setLoading(false);
@@ -56,7 +112,8 @@ const InvestAuthProvider = ({ children }) => {
     const handleFetchUserInvestments = async () => {
         setLoading(false);
         try {
-            const response = await APIInvest.get("/transactions/transaction-type");
+            let type = "investment"
+            const response = await APIInvest.get(`/transactions/transaction-type/${type}`);
             setInvestments(response.data);
         } catch (error) {
             console.log(error.response.data.detail)
@@ -154,7 +211,6 @@ const InvestAuthProvider = ({ children }) => {
             const response = await APIInvest.get("/investment/me");
             setUserData(response.data);
             SaveUserData(response.data);
-            console.log(response.data);
             return response.data;
 
         } catch (error) {
@@ -215,10 +271,15 @@ const InvestAuthProvider = ({ children }) => {
         }
     }, [RefreshToken])
 
-    useEffect(() => {getCurrentUser}, [])
+    useEffect(() => {
+        getCurrentUser;
+        handleFetchTotalReferral();
+        handleFetchTotalCommission();
+        handleFetchReferredUsers()
+    }, [])
 
     useEffect(() => {
-        if(!userData?.id) return;
+        if (!userData?.id) return;
         handleFetchPlans();
         handleFetchUserWallet();
         handleFetchUserProfits();
@@ -230,7 +291,7 @@ const InvestAuthProvider = ({ children }) => {
 
 
     return (
-        <AuthContext.Provider value={{ errorMessage, loading, userData, getCurrentUser, SaveUserData, handleAxiosError, plans, handleFetchPlans, wallet, withdrawals, investments, profits, completedWithdrawals, handleFetchUserCompletedWithdrawals, handleFetchUserProfits, handleFetchUserWallet, handleFetchUserWithdrawals, handleFetchUserInvestments, logout }}>
+        <AuthContext.Provider value={{ errorMessage, loading, userData, getCurrentUser, SaveUserData, handleAxiosError, plans, handleFetchPlans, wallet, withdrawals, investments, profits, completedWithdrawals, handleFetchUserCompletedWithdrawals, handleFetchUserProfits, handleFetchUserWallet, handleFetchUserWithdrawals, handleFetchUserInvestments, logout, totalReferrals, totalCommission, referredUsers }}>
             {children}
         </AuthContext.Provider>
     )
