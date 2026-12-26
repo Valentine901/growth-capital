@@ -13,6 +13,8 @@ from routers.invest.withdrawal import router as withdrawal_router
 from routers.invest.investment import router as invest_router
 from routers.invest.support import router as support
 from routers.invest.profit import router as profit_router
+from routers.invest.commission import router as commission_router
+from routers.invest.referral import router as referral_router
 # tesla
 from routers.tesla.tesla_user import router as tesla_user_router
 from routers.tesla.test_drive import router as test_drive_router
@@ -36,6 +38,8 @@ app.include_router(invest_router)
 app.include_router(withdrawal_router)
 app.include_router(transaction_router)
 app.include_router(user_router)
+app.include_router(commission_router)
+app.include_router(referral_router)
 app.include_router(plan_router)
 
 # tesla router

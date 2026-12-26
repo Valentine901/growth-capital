@@ -8,11 +8,15 @@ class BaseInvestment:
 
     @staticmethod 
     def create(data: dict, db: Session):
-        new_investment = Investment(**data)
-        db.add(new_investment)
-        db.commit()
-        db.refresh(new_investment)
-        return new_investment
+        try:
+            new_investment = Investment(**data)
+            db.add(new_investment)
+            db.commit()
+            db.refresh(new_investment)
+            return new_investment
+        except Exception:
+            db.rollback()
+            raise
 
     @staticmethod
     def get_active_investments(db: Session):

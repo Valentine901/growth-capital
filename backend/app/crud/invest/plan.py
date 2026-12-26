@@ -22,7 +22,7 @@ class BasePlan:
 
     @staticmethod
     def get_plans(db: Session):
-        query = select(InvestmentPlan)
+        query = select(InvestmentPlan).where(InvestmentPlan.is_active == True)
         result = db.execute(query)
         plans = result.scalars().all()
         return plans
@@ -32,3 +32,10 @@ class BasePlan:
         db.delete(plan)
         db.commit()
         return True
+    
+    @staticmethod 
+    def deactivate_plan(plan, db: Session):
+        plan.is_active = False
+        db.commit()
+        db.refresh(plan)
+        return plan

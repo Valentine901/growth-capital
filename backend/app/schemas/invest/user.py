@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr 
+from pydantic import BaseModel
 import uuid 
 
 class CreateUserSchema(BaseModel):
@@ -6,6 +6,7 @@ class CreateUserSchema(BaseModel):
     last_name: str
     email: str
     phone: str 
+    referral_code: str | None
     password: str
 
 class UserLoginSchema(BaseModel):
@@ -21,6 +22,7 @@ class UserResponseSchema(BaseModel):
     email: str
     phone: str 
     role: str
+    referral_code: str | None
 
 
     class Config:

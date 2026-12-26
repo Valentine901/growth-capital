@@ -1,11 +1,15 @@
-from sqlalchemy import String, Boolean, Text, ForeignKey, Integer, Float, DateTime, Enum, UUID, Index
+from sqlalchemy import String, Boolean, Text, ForeignKey, Integer, Float, DateTime, Enum, UUID, Index, true, Numeric, func
 from datetime import datetime, timezone
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from settings.database_engine import Base
 import uuid 
 from models.enums import UserRole, PaymentMethods, TransactionStatus, TransactionType
-from typing import List
+from typing import List, Annotated
+from decimal import Decimal 
 
+
+Money = Annotated[Decimal,  mapped_column(Numeric(12, 2))]
+CreatedAt = Annotated[DateTime, mapped_column(DateTime(timezone=True), server_default=func.now())]
 
 class User(Base):
     __tablename__ = "users"
@@ -19,6 +23,7 @@ class User(Base):
     role: Mapped[UserRole] = mapped_column(Enum(UserRole), nullable=False, default=UserRole.USER)
     is_admin: Mapped[bool] = mapped_column(Boolean, default=False)
     is_user: Mapped[bool] = mapped_column(Boolean, default=True)
+    referral_code: Mapped[str] = mapped_column(String, unique=True, nullable=True) 
 
     wallet: Mapped["Wallet"] = relationship("Wallet", back_populates="user", uselist=False)
     transactions: Mapped[List["Transaction"]] = relationship("Transaction", back_populates="user")
@@ -37,7 +42,26 @@ class VerificationToken(Base):
     user: Mapped["User"] = relationship("User", back_populates="verification_codes")
     user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
 
+class Referral(Base):
+    __tablename__ = "referrals"
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, index=True, default=uuid.uuid4)
+    referrer_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    referred_user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=False)
+    created_at: Mapped[CreatedAt]
 
+
+class Commission(Base): 
+    __tablename__ = "commissions"
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, index=True, default=uuid.uuid4)
+    percentage: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    investment_amount: Mapped[Money]
+    commission_amount: Mapped[Money]
+
+    referral_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("referrals.id"))
+
+    investment_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("investments.id", ondelete="CASCADE"))
+
+    created_at: Mapped[CreatedAt]
 
 class Wallet(Base):
     __tablename__ = "wallets"
@@ -57,6 +81,7 @@ class InvestmentPlan(Base):
     min_amount: Mapped[int] = mapped_column(Integer, nullable=False)
     max_amount: Mapped[int] = mapped_column(Integer, nullable=False)
     duration: Mapped[int] = mapped_column(Integer, nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False, server_default=true())
     daily_profit_percentage: Mapped[int] = mapped_column(Integer, default=0.0, nullable=False)
     referral_bonus: Mapped[int] = mapped_column(Integer, nullable=False)
 

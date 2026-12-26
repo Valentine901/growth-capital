@@ -35,6 +35,16 @@ async def api_delete_plan(plan_id: int, db: DatabaseEngine, current_user: Curren
     BasePlan.delete_plan(plan=plan, db=db)
     return {"message" : "Plan deleted successfully"}
 
+@router.patch("/deactivate-plan/{plan_id}", response_model=PlanResponseSchema)
+def deactivate_plan(plan_id: int, db: DatabaseEngine, current_user: CurrentUser):
+    if current_user.role != UserRole.ADMIN:
+        BaseErrorException.forbidden("Only admin can perform this action")
+    
+    plan = BasePlan.get_plan(plan_id=plan_id, db=db)
+    if not plan:
+        BaseErrorException.not_found("Plan not found")
+    BasePlan.deactivate_plan(plan, db)
+    return plan
 
 @router.get("/", response_model=List[PlanResponseSchema])
 async def api_plans(db: DatabaseEngine):

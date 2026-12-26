@@ -51,10 +51,16 @@ class BaseTransaction:
         return transaction 
 
     @staticmethod 
-    def get_transactions_by_type(user_id: uuid.UUID, db: Session):
-        query = select(Transaction).where((Transaction.transaction_type == TransactionType.INVESTMENT) and (Transaction.user_id == user_id))
-        statement = db.execute(query)
-        result = statement.scalars().all()
-        return result
+    def _owned_by(user_id, db: Session):
+        """Base query for every user-scoped read."""
+        return db.query(Transaction).filter(Transaction.user_id == user_id)
+
+    @staticmethod
+    def get_transactions_by_type(type: TransactionType, user_id, db: Session):
+        return (
+            BaseTransaction._owned_by(user_id, db)
+            .filter(Transaction.transaction_type == type)
+            .all()
+        )
 
 

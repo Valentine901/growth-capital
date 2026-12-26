@@ -42,7 +42,7 @@ async def update_transaction_status(transaction_id: int, payment_status: Transac
     updated_transaction = BaseTransaction.update_user_transaction_status(transaction=transaction, payment_status=payment_status, db=db)
     if not updated_transaction:
         BaseErrorException.internal_server_error("Failed to updated transaction status")
-    if transaction.payment_status == TransactionStatus.COMPLETED:
+    if (updated_transaction.payment_status == TransactionStatus.COMPLETED and updated_transaction.transaction_type == TransactionType.DEPOSIT):
         wallet = BaseWallet.get_wallet(user_id=updated_transaction.user_id, db=db)
         if wallet is None:
             BaseErrorException.not_found("Wallet not found")
@@ -56,9 +56,9 @@ async def api_get_user_transactions(current_user: CurrentUser, db: DatabaseEngin
     return transactions
 
 # fetching investments user made to calc the total invested amount
-@router.get("/transaction-type", response_model=List[TransactionResponseSchema])
-async def api_get_transactions_by_user_type(current_user: CurrentUser, db: DatabaseEngine):
-    transactions = BaseTransaction.get_transactions_by_type(user_id=current_user.id, db=db)
+@router.get("/transaction-type/{type}", response_model=List[TransactionResponseSchema])
+async def api_get_transactions_by_user_type(type: str, current_user: CurrentUser, db: DatabaseEngine):
+    transactions = BaseTransaction.get_transactions_by_type(type, user_id=current_user.id, db=db)
     return transactions
 
 

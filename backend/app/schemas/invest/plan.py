@@ -16,6 +16,7 @@ class PlanResponseSchema(BaseModel):
     duration: int
     referral_bonus: int
     daily_profit_percentage: int
+    is_active: bool
 
     class Config:
         from_attributes = True

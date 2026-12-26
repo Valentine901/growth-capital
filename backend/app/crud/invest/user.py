@@ -20,6 +20,12 @@ class BaseUser:
         users = result.scalars().all()
         return users
 
+    @staticmethod
+    def get_user_by_referral_code(code, db: Session) -> User | None:
+        query = select(User).where(User.referral_code==code)
+        result = db.execute(query)
+        return result.scalar_one_or_none()
+
 
     @staticmethod
     def get_user_by_email(email: str, db: Session):
@@ -30,11 +36,15 @@ class BaseUser:
 
     @staticmethod
     def create_user(data: dict, db: Session) -> User:
-        user = User(**data)
-        db.add(user)
-        db.commit()
-        db.refresh(user)
-        return user
+        try:
+            user = User(**data)
+            db.add(user)
+            db.commit()
+            db.refresh(user)
+            return user
+        except Exception:
+            db.rollback()
+            raise
     
     @staticmethod 
     def get_users(db: Session):

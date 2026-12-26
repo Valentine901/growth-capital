@@ -11,8 +11,10 @@ from crud.invest.wallet import BaseWallet
 from crud.invest.user import BaseUser
 from settings.database_engine import get_db
 from typing import Annotated, List
+from services.referral_code import generate_referral_code
 from models.enums import UserRole
 from models.tables import User 
+from crud.invest.referral import BaseReferral
 import uuid 
 
 router = APIRouter(prefix="/investment", tags=["User"])
@@ -47,17 +49,27 @@ async def api_refresh_token(request: Request, response: Response):
         response.set_cookie(key="access_token", value=str(new_access_token), max_age=60* settings.ACCESS_TOKEN_EXPIRE_MINUTES, httponly=True, secure=True, samesite="lax")
         return {"message":"Token refreshed successfully"}
 
+
 @router.post("/user-register", response_model=UserResponseSchema)
 async def api_create_user(data: CreateUserSchema, response: Response, db: DatabaseEngine):
     data_dict = data.model_dump()
     user = BaseUser.get_user_by_email(email=data_dict["email"], db=db)
     if user:
         BaseErrorException.bad_request(detail="Email account already existed")
-
+    
     data_dict["password"] =  BaseSecurity.hash_password(data_dict["password"])
     data_dict["is_admin"] = False 
     data_dict["is_user"] = True
     data_dict["role"] = UserRole.USER
+
+    referrer = None
+
+    if data_dict.get("referral_code"):
+        referrer = BaseUser.get_user_by_referral_code(data_dict["referral_code"], db)
+        if referrer is None:
+            BaseErrorException.bad_request("Invalid referral code")
+            
+    data_dict["referral_code"] = generate_referral_code()
 
     new_user = BaseUser.create_user(data=data_dict, db=db)
 
@@ -68,6 +80,13 @@ async def api_create_user(data: CreateUserSchema, response: Response, db: Databa
 
     # create user wallet
     BaseWallet.create(new_wallet, db=db)
+
+    if referrer:
+        new_referral = {
+        "referrer_id": referrer.id,
+        "referred_user_id": new_user.id 
+        }
+        BaseReferral.create(new_referral, db=db)
 
     access_token = BaseSecurity.create_token(data={"sub": str(new_user.id)}, expires_delta=timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES))
     refresh_token = BaseSecurity.create_token(data={"sub": str(new_user.id)}, expires_delta=timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS))
@@ -96,10 +115,6 @@ async def api_login_user(data: UserLoginSchema, response: Response, db: Database
     BaseCookie.set_auth_cookies(response, access_token=access_token, refresh_token=refresh_token)
 
     return user
-
-
-
-
 
 
 
