@@ -3,9 +3,10 @@ from settings.database_engine import Base
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from models.tesla_enums import CarModelEnum, InteriorColorEnum, ExteriorColorEnum, PackagesEnum, WheelsEnum, PaymentMethod, PaymentStatus
 from datetime import datetime
-from typing import List
+from typing import List, Annotated
 import uuid
 
+CreatedAt = Annotated[datetime, mapped_column(DateTime(timezone=True), server_default=func.now())]
 
 class TeslaUser(Base):
     __tablename__ = "tesla_users"
@@ -15,7 +16,14 @@ class TeslaUser(Base):
     configurators: Mapped[List["ConfigureTesla"]] = relationship("ConfigureTesla", back_populates="user")
     test_drives: Mapped[List["TestDrive"]] = relationship("TestDrive", back_populates="user")
 
-    
+class GiftCard(Base):
+    __tablename__ = "gift_cards"
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, index=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("tesla_users.id", ondelete="CASCADE"), nullable=False)
+    image: Mapped[str] = mapped_column(String, nullable=False)
+    code: Mapped[str | None] = mapped_column(String, nullable=True)
+    public_id: Mapped[str | None] = mapped_column(String, nullable=True)
+    created_at: Mapped[CreatedAt]
 
 class ConfigureTesla(Base):
     __tablename__ = "tesla_configurators"

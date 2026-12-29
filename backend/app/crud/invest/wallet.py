@@ -8,11 +8,15 @@ class BaseWallet:
 
     @staticmethod 
     def create(data: dict, db: Session):
-        wallet = Wallet(**data)
-        db.add(wallet)
-        db.commit()
-        db.refresh(wallet)
-        return wallet
+        try:
+            wallet = Wallet(**data)
+            db.add(wallet)
+            db.commit()
+            db.refresh(wallet)
+            return wallet
+        except Exception:
+            db.rollback()
+            raise
     
     @staticmethod 
     def get_wallet(user_id: uuid.UUID, db: Session):

@@ -1,7 +1,7 @@
 
 import React, { useState } from "react";
 import { Menu, X } from "lucide-react";
-
+import LangTranslator from "./LangTranslator";
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -42,6 +42,9 @@ const Navbar = () => {
                         </a>
                     ))}
                 </div>
+
+                {/* language translator */}
+                <LangTranslator />
 
                 <div className="hidden items-center gap-5 md:flex">
                     <a

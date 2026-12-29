@@ -55,7 +55,7 @@ const Plans = () => {
           </div>
           <div className='flex flex-col gap-1'>
             <h2 className='text-xl font-bold text-amber-400 tracking-tight'>Investment Plans</h2>
-            <p className='text-sm text-zinc-400 leading-relaxed'>Browse and manage the available investment tier structures for platform users.</p>
+            <p className='text-sm text-zinc-400 leading-relaxed'>Manage the available investment tier structures for platform users.</p>
           </div>
         </div>
       </div>

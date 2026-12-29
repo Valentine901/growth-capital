@@ -24,9 +24,8 @@ class BookingResponse(BaseModel):
     zip_code: str 
     payment_status: str 
     estimated_total: float
-    generated_crypto_address: str
-    exact_crypto_amount: float
-    crypto_ticker: str
+    crypto_address: str
+    crypto_currency: str
 
     class Config:
         from_attributes = True

@@ -92,3 +92,7 @@ async def book_test_drive(booking_in: BookingCreate, current_user: CurrentUser, 
         "crypto_ticker": crypto_ticker.upper() 
     }
 
+
+@router.get("/", response_model=List[BookingResponse])
+def get_all_test_drives(db: DatabaseEngine):
+    return BaseTestDrive.get_testdrives(db=db)

@@ -75,6 +75,7 @@ const AuthProvider = ({ children }) => {
             handleAxiosError(error, "Failed to authenticate user");
         }finally{
             setLoading(false);
+            setUserData(null)
         }
     }, []);
 

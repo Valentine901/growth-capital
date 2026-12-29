@@ -1,6 +1,7 @@
 import AdminNavbar from './AdminNavbar'
 import AdminSidebar from './AdminSidebar'
 import AdminMain from './AdminMain'
+import Giftcards from './Giftcards'
 import Investors from './Investors'
 import Plans from './Plans'
 import CreatePlan from './CreatePlan'
@@ -28,6 +29,9 @@ const AdminDashboard = () => {
 
       case "createPlan":
         return <CreatePlan />
+      
+      case "giftcards":
+        return <Giftcards />
 
       default:
         return <AdminMain />

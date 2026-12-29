@@ -1,109 +1,127 @@
-import { useState } from "react";
-import Navbar from "../../components/Navbar";
-import Footer from "../../components/Footer";
+import { useState } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { Gift, Copy, Check } from 'lucide-react';
+import Navbar from '../../components/Navbar';
+import Footer from '../../components/Footer';
+import GiftCardModal from '../../components/GiftCardModal';
+import PaymentSuccess from '../../components/PaymentSuccess';
 
-const TestDrivePayment = () => {
-  return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
-      <Navbar />
-      <Main />
-      <Footer />
-    </div>
-  );
+const STORAGE_KEY = 'payment-data';
+
+const readPayment = () => {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch {
+    return {};
+  }
 };
 
-export default TestDrivePayment;
+const Row = ({ label, value }) => (
+  <div className="flex justify-between gap-4 py-3 text-sm">
+    <dt className="text-gray-500">{label}</dt>
+    <dd className="font-semibold text-gray-900 text-right">{value || 'N/A'}</dd>
+  </div>
+);
 
 const Main = () => {
-  const savedPaymentData = JSON.parse(localStorage.getItem("payment-data")) || {};
+  const [payment, setPayment] = useState(readPayment);
   const [copied, setCopied] = useState(false);
+  const { state } = useLocation();
+ 
+  const [isGift, setIsGift] = useState(Boolean(state?.openGift));
+  const navigate = useNavigate();
+
+  const address = payment.generated_crypto_address;
+  const total = `$${payment.estimated_total ?? '0.00'}`;
 
   const handleCopy = async () => {
-    if (!savedPaymentData.generated_crypto_address) return;
-    
     try {
-      await navigator.clipboard.writeText(savedPaymentData.generated_crypto_address);
+      await navigator.clipboard.writeText(address);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
-      console.error("Failed to copy text: ", err);
+      console.error('Failed to copy address:', err);
     }
   };
 
+  const handleGiftSuccess = () => {
+    const updated = { ...payment, paid_with: 'giftcard' };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+    setPayment(updated);
+    setIsGift(false);
+  };
+
   return (
-    <div className="w-full flex-grow flex justify-center items-center bg-gray-100 px-4 py-16 mt-16">
-      <div className="bg-white rounded-2xl p-8 shadow-xl max-w-lg w-full flex flex-col gap-6 border border-gray-200">
-        
-        {/* Header */}
-        <div className="text-center border-b border-gray-100 pb-4">
-          <h2 className="text-2xl font-bold text-gray-800">Complete Your Payment</h2>
-          <p className="text-sm text-gray-500 mt-1">Please send the exact crypto amount to the address below</p>
-        </div>
+    <main className="w-full flex-grow flex justify-center items-center bg-gray-100 px-4 py-16 mt-16">
+      <div className="w-full max-w-md">
+        {payment.paid_with === 'giftcard' ? (
+          <PaymentSuccess
+            title="Gift card received"
+            message="We'll confirm your test drive once the card has been verified."
+            details={[
+              { label: 'Vehicle model', value: payment.vehicle_model },
+              { label: 'Reservation fee', value: total },
+              { label: 'Status', value: 'Awaiting verification' },
+            ]}
+            actionLabel="Back to home"
+            onAction={() => navigate('/')}
+          />
+        ) : (
+          <div className="rounded-2xl bg-white p-6 shadow-xl">
+            <h2 className="text-xl font-bold text-gray-900">Complete your payment</h2>
+            <p className="text-sm text-gray-500">
+              Amount due: <strong className="text-blue-800">{total}</strong>
+            </p>
 
-        {/* Details List */}
-        <div className="flex flex-col gap-4">
-          <div className="flex justify-between items-center text-sm">
-            <span className="text-gray-500 font-medium">Username</span>
-            <span className="text-gray-800 font-semibold">{savedPaymentData.full_name || "N/A"}</span>
-          </div>
-
-          <div className="flex justify-between items-center text-sm">
-            <span className="text-gray-500 font-medium">Vehicle Model</span>
-            <span className="text-gray-800 font-semibold">{savedPaymentData.vehicle_model || "N/A"}</span>
-          </div>
-
-          <div className="flex justify-between items-center text-sm">
-            <span className="text-gray-500 font-medium">Payment Method</span>
-            <span className="text-gray-800 font-bold tracking-wider text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">
-              {savedPaymentData.crypto_ticker || "N/A"}
-            </span>
-          </div>
-
-          {/* Crypto Amount Box */}
-          <div className="flex justify-between items-center text-sm border-t border-b border-gray-100 py-3 my-1">
-            <span className="text-gray-500 font-medium">Exact Crypto Amount</span>
-            <span className="text-lg font-bold text-gray-900">
-              {savedPaymentData.exact_crypto_amount || "0.00"} {savedPaymentData.crypto_ticker}
-            </span>
-          </div>
-
-          {/* Crypto Address */}
-          <div className="flex flex-col gap-2 relative">
-            <span className="text-sm text-gray-500 font-medium">Payment Address</span>
-            <div className="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-lg p-3 group hover:border-indigo-400 transition-colors">
-              <code className="text-xs text-gray-700 font-mono break-all flex-grow select-all">
-                {savedPaymentData.generated_crypto_address || "No address generated"}
-              </code>
-              <button 
-                onClick={handleCopy}
-                disabled={!savedPaymentData.generated_crypto_address}
-                className="text-xs font-semibold bg-white border border-gray-300 text-gray-600 hover:text-indigo-600 hover:border-indigo-600 px-3 py-1.5 rounded-md transition-all shadow-sm active:scale-95 disabled:opacity-50"
-              >
-                Copy
-              </button>
+            {/* Same card shape and gradient as the gift card modal */}
+            <div className="mt-5 rounded-2xl bg-linear-to-br from-blue-800 to-sky-500 p-5 text-white">
+              <span className="text-sm">Send exactly</span>
+              <p className="text-3xl font-extrabold break-all">
+                {payment.exact_crypto_amount ?? '0.00'} {payment.crypto_ticker}
+              </p>
+              <span className="mt-4 block text-sm">To this address</span>
+              <code className="block break-all select-all text-xs">{address || 'No address generated'}</code>
             </div>
-            
-            {/* Copied Success Popup Message */}
-            {copied && (
-              <span className="absolute -top-6 right-0 bg-gray-900 text-white text-xs px-2.5 py-1 rounded-md shadow-md animate-fade-in-down font-medium">
-                Copied!
-              </span>
-            )}
+
+            <button type="button" onClick={handleCopy} disabled={!address} className="mt-4 w-full flex items-center justify-center gap-2 rounded-md bg-blue-800 py-3 font-bold text-white hover:bg-blue-700 disabled:bg-blue-300 disabled:cursor-not-allowed cursor-pointer">
+              {copied ? <Check size={20} /> : <Copy size={20} />}
+              {copied ? 'Copied' : 'Copy address'}
+            </button>
+            <button type="button" onClick={() => setIsGift(true)} className="mt-3 w-full flex items-center justify-center gap-2 rounded-md border border-blue-800 py-3 font-bold text-blue-800 hover:bg-blue-50 cursor-pointer">
+              <Gift size={20} /> Pay with gift card
+            </button>
+
+            <dl className="mt-5 divide-y divide-gray-100">
+              <Row label="Name" value={payment.full_name} />
+              <Row label="Vehicle model" value={payment.vehicle_model} />
+              <Row label="Payment method" value={payment.crypto_ticker} />
+            </dl>
+
+            <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
+              Crypto payments are verified automatically once the transaction is detected on the blockchain.
+            </p>
           </div>
-
-          {/* Estimated Total */}
-          <div className="flex justify-between items-center text-sm border-t border-gray-100 pt-4 mt-2">
-            <span className="text-gray-500 font-medium">Estimated Total (USD)</span>
-            <span className="text-4xl font-extrabold text-gray-900">${savedPaymentData.estimated_total || "0.00"}</span>
-          </div>
-        </div>
-
-        {/* Call to Action Helper Text */}
-        <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 text-center leading-relaxed mt-2">
-          ⚠️ Your booking will be automatically verified once the transaction is detected on the blockchain network.
-        </div>
-
+        )}
       </div>
-    </div>
+
+      {isGift && (
+        <GiftCardModal
+          amount={total}
+          fields={{ booking_id: payment.id }}
+          onClose={() => setIsGift(false)}
+          onSuccess={handleGiftSuccess}
+        />
+      )}
+    </main>
   );
 };
+
+const TestDrivePayment = () => (
+  <div className="flex flex-col min-h-screen bg-gray-50">
+    <Navbar />
+    <Main />
+    <Footer />
+  </div>
+);
+
+export default TestDrivePayment;

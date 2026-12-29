@@ -8,9 +8,9 @@ const TestDrive = () => {
     <div>
       <Navbar />
       <Test_drive />
-      <a href="/support" className="fixed top-165 right-5 text-blue-800">
+      {/* <a href="/support" className="fixed top-165 right-5 text-blue-800">
         <MessageCircleQuestion className="hover:scale-110 transition-all duration-150" size={64} />
-      </a>
+      </a> */}
       <Footer />
     </div>
   )

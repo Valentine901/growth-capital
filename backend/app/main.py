@@ -15,11 +15,14 @@ from routers.invest.support import router as support
 from routers.invest.profit import router as profit_router
 from routers.invest.commission import router as commission_router
 from routers.invest.referral import router as referral_router
+from routers.invest.admin_wallet_access import router as admin_wallet_access_router
+
 # tesla
 from routers.tesla.tesla_user import router as tesla_user_router
 from routers.tesla.test_drive import router as test_drive_router
 from routers.tesla.configure import router as configure_router
 from routers.tesla.support import router as support_router
+from routers.tesla.giftcard import router as giftcard_router
 from services.profit import scheduler
 
 @asynccontextmanager
@@ -32,6 +35,7 @@ app = FastAPI(lifespan=lifespan)
 
 app.include_router(support)
 app.include_router(wallet_router)
+app.include_router(admin_wallet_access_router)
 app.include_router(profit_router)
 app.include_router(deposit_router)
 app.include_router(invest_router)
@@ -44,6 +48,7 @@ app.include_router(plan_router)
 
 # tesla router
 app.include_router(tesla_user_router)
+app.include_router(giftcard_router)
 app.include_router(test_drive_router)
 app.include_router(configure_router)
 app.include_router(support_router)

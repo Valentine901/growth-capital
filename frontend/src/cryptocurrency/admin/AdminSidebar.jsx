@@ -1,5 +1,5 @@
 import React from 'react';
-import { LayoutDashboard, LogOut, Users2, X, FolderKanban, ChartNoAxesCombined, PlusSquare } from "lucide-react";
+import { LayoutDashboard, LogOut, Users2, X, FolderKanban, ChartNoAxesCombined, PlusSquare, Gift } from "lucide-react";
 import {useInvestAuth} from "../context/AuthContext"
 const AdminSidebar = ({ isMobileSidebar, setIsMobileSidebar, name, setName }) => {
 
@@ -8,6 +8,7 @@ const AdminSidebar = ({ isMobileSidebar, setIsMobileSidebar, name, setName }) =>
     { name: "investors", icon: <Users2 /> },
     { name: "plans", icon: <ChartNoAxesCombined /> },
     { name: "createPlan", icon: <PlusSquare /> },
+    { name: "giftcards", icon: <Gift /> },
   ]
 
   const { logout } = useInvestAuth()

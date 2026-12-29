@@ -22,11 +22,14 @@ import VehicleX from "./tesla/leads/VehicleX";
 import VehicleGT from "./tesla/leads/VehicleGT";
 import VehicleV1 from "./tesla/leads/VehicleV1";
 import NotFound from "./cryptocurrency/components/NotFound"
+import Smartsupp from "./tesla/components/Smartsupp";
 
 
 
 const App = () => {
   return (
+    <>
+    <Smartsupp />
     <Routes>
       {/* tesla section */}
       <Route path="/investment" element={<GrowthGeneralPage />} />
@@ -37,12 +40,18 @@ const App = () => {
       <Route path="*" element={<NotFound />} />
       {/* tesla section */}
       <Route path="/" element={<TeslaMainLayout />}>
+
         <Route path="/" element={<HomePage />} />
         <Route path="/vehicles" element={<Vehicles />} />
         <Route path="/vehicle/v1" element={<VehicleV1 />} />
         <Route path="/vehicle/x" element={<VehicleX />} />
         <Route path="/vehicle/gt" element={<VehicleGT />} />
-        <Route path="/configurator" element={<Configurator />} />
+
+        <Route path="/configurator" element={
+          
+          <Configurator />
+         
+          } />
         <Route path="/test-drive" element={<TestDrive />} />
         <Route path="/testdrive-payment-address" element={
           <ProtectedRoute>
@@ -56,6 +65,7 @@ const App = () => {
       </Route>
 
     </Routes>
+    </>
   )
 }
 

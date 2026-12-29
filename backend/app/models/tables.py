@@ -115,7 +115,6 @@ class Transaction(Base):
     plan: Mapped["InvestmentPlan"] = relationship("InvestmentPlan", back_populates="transactions")
 
 
-
 class WithDrawal(Base):
     __tablename__ = "withdrawals"
 
