@@ -29,7 +29,7 @@ const Navbar = () => {
 
     return (
         <nav className="fixed z-[9999] mt-8 w-full bg-black px-4 py-4 text-white sm:px-6">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-3 mr-10">
                 <a href="#home" translate="no" className="notranslate flex min-w-0 items-center gap-2">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-400 text-2xl font-black text-black">G</span>
                     {/* <span className="truncate font-heading text-lg font-semibold">Growth Capital</span> */}

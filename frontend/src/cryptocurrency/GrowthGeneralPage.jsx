@@ -16,7 +16,7 @@ import ScrollReveal from "./components/ScrollReveal";
 const GrowthGeneralPage = () => {
 
     return (
-        <div className='min-h-screen bg-black text-white'>
+       <div className="relative min-h-screen w-full overflow-x-clip bg-black text-white">
             <CryptoNavbar />
 
             <Navbar />
