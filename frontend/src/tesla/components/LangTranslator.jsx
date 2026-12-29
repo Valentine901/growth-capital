@@ -1,39 +1,46 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
-function LangTranslator() {
+const LANGUAGES = ["en", "fr", "es", "de", "pt", "zh-CN", "ar", "ha", "yo", "ig"];
+
+const THEMES = {
+  dark: "[&_select]:border-gray-800 [&_select]:bg-black [&_select]:text-white",
+  light: "[&_select]:border-gray-300 [&_select]:bg-white [&_select]:text-gray-800 [&_select]:hover:border-blue-800",
+};
+
+let widget; // created once and reused
+
+const createWidget = () => {
+  const host = document.createElement("div");
+  host.id = "gtranslate";
+
+  window.gtranslateSettings = {
+    default_language: "en",
+    languages: LANGUAGES,
+    wrapper_selector: "#gtranslate",
+  };
+
+  const script = document.createElement("script");
+  script.src = "https://cdn.gtranslate.net/widgets/latest/dropdown.js";
+  script.defer = true;
+  document.body.appendChild(script);
+
+  return host;
+};
+
+function LangTranslator({ theme = "dark" }) {
+  const containerRef = useRef(null);
+
   useEffect(() => {
-    window.gtranslateSettings = {
-      default_language: "en",
-      languages: [
-        "en",
-        "fr",
-        "es",
-        "de",
-        "pt",
-        "zh-CN",
-        "ar",
-        "ha",
-        "yo",
-        "ig"
-      ],
-      wrapper_selector: "#gtranslate"
-    };
-
-    const script = document.createElement("script");
-
-    script.src =
-      "https://cdn.gtranslate.net/widgets/latest/dropdown.js";
-
-    script.defer = true;
-
-    document.body.appendChild(script);
-
-    return () => {
-      script.remove();
-    };
+    widget ??= createWidget();
+    containerRef.current.appendChild(widget);
   }, []);
 
-  return <div id="gtranslate"></div>;
+  return (
+    <div
+      ref={containerRef}
+      className={`[&_select]:h-10 [&_select]:w-28 [&_select]:cursor-pointer [&_select]:rounded-lg [&_select]:border [&_select]:px-2 [&_select]:text-sm ${THEMES[theme]}`}
+    />
+  );
 }
 
 export default LangTranslator;
