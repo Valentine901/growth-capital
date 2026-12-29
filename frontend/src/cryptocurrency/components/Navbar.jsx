@@ -15,7 +15,7 @@ const NavLinks = ({ className, onClick }) =>
 const AuthLinks = ({ className, onClick }) => (
     <div className={className}>
         <a href="/invest/login" onClick={onClick} className="py-2 font-body text-sm whitespace-nowrap hover:text-yellow-400">
-            Login
+            Signin
         </a>
         <a href="/invest/register" onClick={onClick} className="rounded-md bg-yellow-400 px-6 py-2.5 text-center font-body font-bold whitespace-nowrap text-black hover:bg-yellow-200">
             Get Started
@@ -32,7 +32,7 @@ const Navbar = () => {
             <div className="flex items-center justify-between gap-3">
                 <a href="#home" translate="no" className="notranslate flex min-w-0 items-center gap-2">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-400 text-2xl font-black text-black">G</span>
-                    <span className="truncate font-heading text-lg font-semibold">Growth Capital</span>
+                    {/* <span className="truncate font-heading text-lg font-semibold">Growth Capital</span> */}
                 </a>
 
                 <div className="hidden items-center gap-5 xl:flex">
