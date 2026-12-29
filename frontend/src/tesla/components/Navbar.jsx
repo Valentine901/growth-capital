@@ -25,9 +25,12 @@ const Navbar = () => {
 
       </div>
 
-      <div className="w-35">
+      {/* language translator */}
+      <div className="text-white border rounded-lg p-1 w-20 overflow-hidden h-8">
         <LangTranslator />
       </div>
+
+
       {/* smaller screen */}
       {isOpen && <div className='absolute top-18 left-0 flex flex-col lg:hidden space-x-5 text-md  text-gray-600/90 w-full gap-6 bg-white py-4 px-12 transition-all duration-500 shadow-xs'>
         <a className="hover:text-blue-800 transition-all duration-300" href="/vehicles">Vehicles</a>

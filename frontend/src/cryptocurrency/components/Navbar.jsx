@@ -44,7 +44,9 @@ const Navbar = () => {
                 </div>
 
                 {/* language translator */}
-                <LangTranslator />
+                <div className="text-white border rounded-lg p-1 w-20 overflow-hidden h-8">
+                    <LangTranslator />
+                </div>
 
                 <div className="hidden items-center gap-5 md:flex">
                     <a
