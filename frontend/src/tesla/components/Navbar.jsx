@@ -11,7 +11,7 @@ const Navbar = () => {
     <nav className='fixed z-999 flex w-full h-18 items-center px-3 justify-between bg-gray-100/70 shadow-sm text-gray-600'>
       <a href="/" className="flex gap-3 items-center ">
         <Car size={28} className="text-blue-800" />
-        <span className='text-black text-[23px] font-bold uppercase hover:text-blue-800 transition-all duration-300'>Tesla NEURALINK</span>
+        <span className='text-black text-[18px] font-bold uppercase hover:text-blue-800 transition-all duration-300'>Tesla NEURALINK</span>
       </a>
 
       {/* medium and large screen size */}
@@ -25,7 +25,9 @@ const Navbar = () => {
 
       </div>
 
-      <LangTranslator />
+      <div className="w-35">
+        <LangTranslator />
+      </div>
       {/* smaller screen */}
       {isOpen && <div className='absolute top-18 left-0 flex flex-col lg:hidden space-x-5 text-md  text-gray-600/90 w-full gap-6 bg-white py-4 px-12 transition-all duration-500 shadow-xs'>
         <a className="hover:text-blue-800 transition-all duration-300" href="/vehicles">Vehicles</a>
