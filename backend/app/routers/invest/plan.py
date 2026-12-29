@@ -50,3 +50,8 @@ def deactivate_plan(plan_id: int, db: DatabaseEngine, current_user: CurrentUser)
 async def api_plans(db: DatabaseEngine):
     plans = BasePlan.get_plans(db=db)
     return plans
+
+
+@router.get("/page-plans", response_model=List[PlanResponseSchema])
+def get_plans(db: DatabaseEngine):
+    return BasePlan.get_plans(db)

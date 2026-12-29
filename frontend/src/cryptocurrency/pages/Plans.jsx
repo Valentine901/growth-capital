@@ -1,9 +1,30 @@
 import { Check } from 'lucide-react';
-import React from 'react'
+import {useState, useEffect} from 'react'
 import { useInvestAuth } from '../context/AuthContext';
+import { APIInvest } from '../../constants/API';
 
 const Plans = () => {
-  const {plans} = useInvestAuth();
+  // const {plans} = useInvestAuth();
+  const [plans, setPlans] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    async function fetchPlans() {
+      setLoading(true);
+      try{
+         const res = await APIInvest.get("/plans/page-plans");
+         setPlans(res.data);
+      } catch (err) {
+        if (err.response){
+          console.error(err.response.data.detail);
+        }
+      } finally{
+        setLoading(false);
+      }
+    }
+
+    fetchPlans();
+  }, [])
   return (
     <section id="plans" className="mx-auto max-w-7xl px-6 pt-20 pb-3 flex flex-col items-center gap-4 w-full">
       {/* Header Section */}

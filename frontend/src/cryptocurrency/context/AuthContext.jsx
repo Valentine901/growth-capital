@@ -119,7 +119,7 @@ const InvestAuthProvider = ({ children }) => {
             setPending((n) => n - 1);
         }
     };
-
+    
     const handleFetchPlans = () =>
         request("/plans/", (d) => setPlans(asArray(d)), "Couldn't load plans");
     const handleFetchGiftcards = () => {
