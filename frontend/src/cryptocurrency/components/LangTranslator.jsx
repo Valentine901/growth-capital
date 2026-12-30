@@ -1,6 +1,24 @@
 import { useEffect, useRef } from "react";
 
-const LANGUAGES = ["en", "fr", "es", "de", "pt", "zh-CN", "ar", "ha", "yo", "ig"];
+const LANGUAGES = [
+  "en", // English
+  "fr", // French
+  "es", // Spanish
+  "de", // German
+  "pt", // Portuguese
+  "it", // Italian
+  "nl", // Dutch
+  "ru", // Russian
+  "uk", // Ukrainian
+  "pl", // Polish
+  "sv", // Swedish
+  "tr", // Turkish
+  "ar", // Arabic
+  "hi", // Hindi
+  "zh-CN", // Chinese (Simplified)
+  "ja", // Japanese
+  "ko", // Korean
+];
 let widget; // created once and reused
 
 const createWidget = () => {
